@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o gamerec.zip
+      - run: if [ -f icon.png ]; then cp icon.png app/src/main/res/drawable/ && rm app/src/main/res/drawable/icon.xml; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
